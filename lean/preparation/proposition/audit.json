@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Wigner mass ranges over real levels starting at one, and the membership condition uses sharp equality of levels.",
+      "clause": "exact-level-and-states",
+      "conclusion": "Membership records equality of the Wigner mass to N and equality of c with the squared ratio.",
+      "definitions": "S_N is the image of the admissible states under squared QCS at the exact absolute Wigner mass specified by Eq. (130).",
+      "dependencies": "The frozen density, Wigner, and weak quadrature predicates provide the witnesses expanded in the remaining clauses.",
+      "hypotheses": "The density state has integrable real Wigner density and both weak quadrature commutators admit Hilbert–Schmidt representatives.",
+      "nonvacuity": "Membership requires actual witnesses for a basis, the state, a kernel, a phase-plane density and both commutators.",
+      "quantifiers": "Fix any finite real level N and admit every squared QCS value witnessed by a one-mode density operator at exactly that mass.",
+      "scope_and_credit": "The authors say any state at the fixed level. Their single-mode context includes pure and mixed states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold E is strictly positive and the lower bounds N₀ ≤ N and E ≤ c both include equality.",
+      "clause": "eventual-divergence",
+      "conclusion": "At each sufficiently large level the set is nonempty and every squared value is at least E, expressing divergence to positive infinity.",
+      "definitions": "The sharp lower bound is the infimum of a nonempty exact-level set, with E measured in squared scale units.",
+      "dependencies": "Nonnegative QCS permits rescaling positive thresholds by the square and square root. Both forms give equivalent eventual divergence.",
+      "hypotheses": "The real mass level lies in the eventual range N ≥ N₀, and the squared threshold is strictly positive.",
+      "nonvacuity": "The Nonempty conjunct prevents the universal bound from holding vacuously at an empty sufficiently large level.",
+      "quantifiers": "For each positive real E there is a real N₀ at least one, and every real N at least N₀ then satisfies both conjuncts.",
+      "scope_and_credit": "The paper authors conjecture positive divergence in Eq. (131). The Lean proposition states it affirmatively and supports submission of its negation as a disproof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonnegative Wigner density has mass one. Eq. (35) expresses its relation to the negative volume.",
+      "clause": "position-wigner-normalization",
+      "conclusion": "The coefficient 1/(2π) gives w=W/2, and integrating |w| over the real plane gives the absolute mass in Eq. (33).",
+      "definitions": "With α=(q+ip)/√2 the planar measure is dq dp/2. The kernel is evaluated at q−u/2 and q+u/2 with exponent +ipu.",
+      "dependencies": "The linear position change of variables and Lebesgue almost-everywhere equality allow equivalent representatives for the phase-space integral.",
+      "hypotheses": "Use the square-integrable position kernel of a trace-class state and an integrable real representative of its Wigner density.",
+      "nonvacuity": "The definition demands actual integral-kernel action and an integrable phase-space representative to witness an exact level.",
+      "quantifiers": "The kernel acts on each L² input almost everywhere and equality with a real phase-space density holds almost everywhere.",
+      "scope_and_credit": "The authors give Eqs. (4)–(6) and (33)–(35). Lean encodes their normalization with a real phase-plane representative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one excludes the zero operator, and mixed states satisfy the same admissibility conditions.",
+      "clause": "density-and-trace",
+      "conclusion": "A positive bounded operator with that finite diagonal sum is trace class and has trace equal to one.",
+      "definitions": "IsDensity asserts the self-adjoint pairing, positivity, and a summable real diagonal whose sum equals one.",
+      "dependencies": "The positive-operator trace criterion and Hilbert–Schmidt inclusion for trace-class operators connect the encoding to the manuscript.",
+      "hypotheses": "The diagonal summands are real and nonnegative, permitting the positive-operator trace criterion in a complete basis.",
+      "nonvacuity": "Basis completeness makes the diagonal sum the trace of the operator on the whole one-mode Hilbert space.",
+      "quantifiers": "Value witnesses quantify a complete countable Hilbert basis and a bounded operator ρ, tested for positivity on every input.",
+      "scope_and_credit": "The authors normalize the state to trace one. The complete-basis trace criterion is the Lean encoding choice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graph equality holds almost everywhere and spans the maximal multiplication domain of each quadrature.",
+      "clause": "weak-quadratures",
+      "conclusion": "The identity is ⟨Af,ρg⟩−⟨f,ρAg⟩ for the commutator [A,ρ], with separate Q and P witnesses for the two graphs.",
+      "definitions": "Position acts by multiplication by x, and momentum has unitary Fourier multiplier 2πξ under the stated convention.",
+      "dependencies": "The momentum factor follows from the Fourier convention. The opposite commutator orders in Eq. (40) give the adjoint products.",
+      "hypotheses": "Each product must represent an L² output. The weak forms have bounded Hilbert–Schmidt operator representatives.",
+      "nonvacuity": "The quadrature domains are dense and therefore determine the bounded extensions uniquely when they exist.",
+      "quantifiers": "Both input vectors and their corresponding L² graph outputs are universally quantified on each full quadrature domain.",
+      "scope_and_credit": "The authors define the commutator QCS in Eq. (40). The full-domain weak formulation specifies the finite-operator interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two numerators are nonnegative and the denominator is twice the positive purity, excluding division by zero.",
+      "clause": "purity-and-squared-ratio",
+      "conclusion": "Self-adjoint quadratures and state give the adjoint commutator products of Eq. (40). The ratio is squared QCS.",
+      "definitions": "Sums of squared norms of basis images give squared Hilbert–Schmidt norms. For self-adjoint ρ the corresponding sum equals Tr(ρ²).",
+      "dependencies": "Hilbert–Schmidt trace identities identify the adjoint-product traces with basis sums and identify Tr(ρ²) with purity.",
+      "hypotheses": "The three sums are finite and the denominator is strictly positive by the purity witness in the Lean membership conditions.",
+      "nonvacuity": "Trace one gives a nonzero density operator whose Hilbert–Schmidt norm squared is positive.",
+      "quantifiers": "Each admissible state uses one complete orthonormal basis for the squared Hilbert–Schmidt norms of the three operators.",
+      "scope_and_credit": "The authors give the purity normalization in Eq. (40). The unrestricted scope carries no common energy or photon-number cap.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Attainment in Eq. (130), the stronger asymptotic in Eq. (132), and specialized state families have separate scope.",
+      "clause": "minimum-and-scope",
+      "conclusion": "The frozen target formalizes the divergence in Eq. (131) under its disclosed infimum interpretation.",
+      "definitions": "An infimum is a sharp lower bound of the nonempty set. An attained minimum would also be a member of the set.",
+      "dependencies": "The translation uses infima of nonempty lower-bounded real sets and monotonicity of squaring on nonnegative reals.",
+      "hypotheses": "The scoped question requires finite absolute Wigner mass and finite scale, without a common energy or photon-number cap.",
+      "nonvacuity": "The eventual levels must be nonempty and all squared ratios are nonnegative, so their real infima exist.",
+      "quantifiers": "The frozen divergent bound quantifies over all sufficiently large real exact levels and all squared scales at each level.",
+      "scope_and_credit": "The four authors propose Eq. (131). TrureTuring’s later result addresses the unrestricted question through a separately defined Lean value set.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6e9e24ae67db3992d38bf874f3760d772aec7c84159e36480054a6345079ae8b",
+  "repository": "lean4human/L4H-20261210-051446-F587-arnhem-wigner-negativity-qcs-divergence",
+  "reviewer_operation": "site-review-LafPuLZFMCsRiu44m0VHU9s6UfHrjUjlf-8fhP4dIvc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen target covers the full divergence assertion of Eq. (131) at exact real levels from Eq. (130). The clauses account for the state, kernel, Wigner mass, quadrature domains, purity, squared threshold and nonemptiness. The manuscript explicitly adopts the infimum interpretation of the divergence. Attainment, the stronger asymptotic in Eq. (132), and claims about other families have separate coordinates.",
+  "source_digest": "14f8f7ce46f5fff5e19fa5b51ceeb7b947722946a236d2696e19f1a61a02181b",
+  "target_id": "proposition"
+}

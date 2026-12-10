@@ -24,6 +24,30 @@
           "value": "该猜想询问仅凭维格纳负性增大，能否对所有单模态的正交分量相干尺度给出任意大的统一下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The Wigner absolute mass starts at one and the eventual mass cutoff is at least one. The squared threshold and the purity denominator are positive.",
+        "correspondence": {
+          "conclusion": "Each positive squared threshold eventually gives a uniform lower bound at every larger exact mass, with a nonempty value set at each such level.",
+          "correspondence": "Nonnegative QCS permits comparing squared thresholds. A uniform lower bound of a nonempty bounded-below set is a lower bound of its infimum.",
+          "definitions": "Use the real phase-plane density from Eqs. (4)–(6), absolute mass from Eq. (33), and weak-commutator squared QCS from Eq. (40).",
+          "hypotheses": "Single-mode positive trace-class operators have trace one, integrable Wigner densities, and finite weak quadrature scale. Both pure and mixed states are within scope.",
+          "reviewer": "site-review-LafPuLZFMCsRiu44m0VHU9s6UfHrjUjlf-8fhP4dIvc",
+          "scope": "The target expresses Eq. (131) under the infimum interpretation. Attainment, Eq. (132), and restricted state families have separate coordinates.",
+          "source_statement": "ArXiv:2610.10073v1, § XI, p. 23, defines the optimum at exact Wigner negativity in Eq. (130) and conjectures divergence to positive infinity in Eq. (131)."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines each operator predicate locally. A topic proof citing TrureTuring needs a transfer lemma connecting the independently defined value sets.",
+        "domains": "The position and momentum graphs use their full L² product domains with momentum multiplier 2πξ. Kernel action and phase-space equality hold Lebesgue almost everywhere.",
+        "evidence": {
+          "audit_sha256": "7468756c05350d0eb17486645486397a20ee13e8a9f2baece14232f61ba6341d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6e9e24ae67db3992d38bf874f3760d772aec7c84159e36480054a6345079ae8b"
+        },
+        "nonvacuity": "The conclusion explicitly requires nonemptiness at every eventual mass level. Each value has actual operator, kernel, Wigner density and weak commutator witnesses.",
+        "preparer": "site-publication-f341301a439da42b684206207d8b58102751a7cf",
+        "reviewer": "site-review-LafPuLZFMCsRiu44m0VHU9s6UfHrjUjlf-8fhP4dIvc",
+        "source_sha256": "14f8f7ce46f5fff5e19fa5b51ceeb7b947722946a236d2696e19f1a61a02181b",
+        "target_digest": "1dfdb9fa21503af4cd16705d128593c1a1d8f8b4a81f40a3159e98bb5ceb8a41"
+      },
       "source": {
         "authors": [
           "Matthieu Arnhem",
@@ -37,7 +61,7 @@
         "revision": "f341301a439da42b684206207d8b58102751a7cf",
         "sha256": "14f8f7ce46f5fff5e19fa5b51ceeb7b947722946a236d2696e19f1a61a02181b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1dfdb9fa21503af4cd16705d128593c1a1d8f8b4a81f40a3159e98bb5ceb8a41"
     }
   }
