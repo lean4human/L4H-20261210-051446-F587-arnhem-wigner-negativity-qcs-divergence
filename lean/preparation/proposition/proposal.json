@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite real $N\\ge 1$, let $S_N$ be the set of squared quadrature coherence scales $\\mathcal C(\\rho)^2$ of one-mode density operators with Wigner negativity exactly $\\mathcal N(\\rho)=N$. The range includes pure and mixed states with finite Wigner negativity and finite quadrature coherence scale.",
+      "id": "exact-level-and-states",
+      "lean_fragment": "noncomputable def ArnhemQCS.squaredValues (N : ℝ) : Set ℝ :=\n  {c | ∃ (b : HilbertBasis ℕ ℂ ArnhemQCS.H) (ρ Q P : ArnhemQCS.Op)\n      (K : ℝ × ℝ → ℂ) (w : ℝ × ℝ → ℝ),\n    MemLp K 2 ArnhemQCS.planeMeasure ∧ ArnhemQCS.HasKernel ρ K ∧\n    ArnhemQCS.IsDensity b ρ ∧ Integrable w ArnhemQCS.planeMeasure ∧\n    ((fun z : ℝ × ℝ => (w z : ℂ)) =ᵐ[ArnhemQCS.planeMeasure] ArnhemQCS.wigner K) ∧\n    (∫ z, ‖w z‖ ∂ArnhemQCS.planeMeasure) = N ∧\n    ArnhemQCS.IsWeakCommutator ρ Q ArnhemQCS.IsPosition ∧\n    ArnhemQCS.IsWeakCommutator ρ P ArnhemQCS.IsMomentum ∧\n    ArnhemQCS.IsHilbertSchmidt b ρ ∧ ArnhemQCS.IsHilbertSchmidt b Q ∧\n    ArnhemQCS.IsHilbertSchmidt b P ∧ 0 < ArnhemQCS.hilbertSchmidtSq b ρ ∧\n    c = (ArnhemQCS.hilbertSchmidtSq b Q + ArnhemQCS.hilbertSchmidtSq b P) /\n      (2 * ArnhemQCS.hilbertSchmidtSq b ρ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the sharp lower bound on $\\mathcal C(\\rho)$ tend to $+\\infty$ as $N\\to+\\infty$? In the Lean target, for every real $E>0$ there must be a real $N_0\\ge1$ such that every real $N\\ge N_0$ satisfies\n$$\nS_N\\ne\\varnothing\\qquad\\text{and}\\qquad E\\le c\\quad\\text{for all }c\\in S_N.\n$$",
+      "id": "eventual-divergence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ E : ℝ, 0 < E → ∃ N₀ : ℝ, 1 ≤ N₀ ∧\n    ∀ N : ℝ, N₀ ≤ N →\n      (ArnhemQCS.squaredValues N).Nonempty ∧\n      ∀ c ∈ ArnhemQCS.squaredValues N, E ≤ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $H=L^2(\\mathbb R;\\mathbb C)$ and let $\\rho$ be a positive trace-class operator on $H$ with $\\operatorname{Tr}(\\rho)=1$. For its position kernel $K$, use the real phase-space density $w_\\rho(q,p)=W_\\rho(q,p)/2$ of Eqs. (4)–(6) and the absolute mass of Eq. (33):\n$$\nw_\\rho(q,p)=\\frac{1}{2\\pi}\\int_{\\mathbb R} e^{ipu}K(q-u/2,q+u/2)\\,du,\\qquad\n\\mathcal N(\\rho)=\\int_{\\mathbb R^2}|w_\\rho(q,p)|\\,dq\\,dp.\n$$\nUse integrable $w_\\rho$ and equalities of kernels and phase-space densities up to sets of Lebesgue measure zero. The nonnegative-Wigner baseline is $N=1$.",
+      "id": "position-wigner-normalization",
+      "lean_fragment": "/-- The position kernel acts on each input as an equality in Lebesgue (L^2). -/\ndef ArnhemQCS.HasKernel (ρ : ArnhemQCS.Op) (K : ℝ × ℝ → ℂ) : Prop :=\n  ∀ f : ArnhemQCS.H, (fun x : ℝ => (ρ f) x) =ᵐ[volume]\n    fun x : ℝ => ∫ y : ℝ, K (x, y) * f y\n\n/-- The Wigner density in real phase space is half of the paper's Wigner function. -/\nnoncomputable def ArnhemQCS.wigner (K : ℝ × ℝ → ℂ) (z : ℝ × ℝ) : ℂ :=\n  (1 / (2 * (Real.pi : ℂ))) *\n    ∫ u : ℝ, Complex.exp (Complex.I * (z.2 : ℂ) * (u : ℂ)) *\n      K (z.1 - u / 2, z.1 + u / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $H=L^2(\\mathbb R;\\mathbb C)$ and let $\\rho$ be a positive trace-class operator on $H$ with $\\operatorname{Tr}(\\rho)=1$. For its position kernel $K$, use the real phase-space density $w_\\rho(q,p)=W_\\rho(q,p)/2$ of Eqs. (4)–(6) and the absolute mass of Eq. (33):",
+      "id": "density-and-trace",
+      "lean_fragment": "/-- Positivity and trace one via a complete orthonormal basis. -/\ndef ArnhemQCS.IsDensity (b : HilbertBasis ℕ ℂ ArnhemQCS.H) (ρ : ArnhemQCS.Op) : Prop :=\n  (∀ f g : ArnhemQCS.H, ⟪f, ρ g⟫_ℂ = ⟪ρ f, g⟫_ℂ) ∧\n  (∀ f : ArnhemQCS.H, 0 ≤ (⟪f, ρ f⟫_ℂ).re) ∧\n  Summable (fun n : ℕ => (⟪b n, ρ (b n)⟫_ℂ).re) ∧\n  (∑' n : ℕ, (⟪b n, ρ (b n)⟫_ℂ).re) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\hat q$ act by multiplication by $x$ and use the Fourier convention $\\mathcal F f(\\xi)=\\int_{\\mathbb R}e^{-2\\pi i x\\xi}f(x)\\,dx$, extended to $L^2$. In this convention $\\hat p$ acts by multiplication by $2\\pi\\xi$ in the Fourier representation. Take the full domains on which the respective products lie in $L^2$. Let $Q$ and $P$ be bounded Hilbert–Schmidt extensions of the weak commutator forms\n$$\n\\langle f,[A,\\rho]g\\rangle=\\langle Af,\\rho g\\rangle-\\langle f,\\rho Ag\\rangle\n\\qquad(f,g\\in D(A),\\ A=\\hat q\\text{ or }\\hat p).\n$$",
+      "id": "weak-quadratures",
+      "lean_fragment": "/-- The graph of position multiplication on its full domain. -/\ndef ArnhemQCS.IsPosition (f qf : ArnhemQCS.H) : Prop :=\n  (fun x : ℝ => qf x) =ᵐ[volume] fun x : ℝ => (x : ℂ) * f x\n\n/-- The graph of momentum in the unitary Fourier representation. -/\ndef ArnhemQCS.IsMomentum (f pf : ArnhemQCS.H) : Prop :=\n  (fun ξ : ℝ => (𝓕 pf : ArnhemQCS.H) ξ) =ᵐ[volume]\n    fun ξ : ℝ => (2 * (Real.pi : ℂ) * (ξ : ℂ)) * (𝓕 f : ArnhemQCS.H) ξ\n\ndef ArnhemQCS.IsWeakCommutator (ρ A : ArnhemQCS.Op)\n    (graph : ArnhemQCS.H → ArnhemQCS.H → Prop) : Prop :=\n  ∀ f g af ag : ArnhemQCS.H, graph f af → graph g ag →\n    ⟪f, A g⟫_ℂ = ⟪af, ρ g⟫_ℂ - ⟪f, ρ ag⟫_ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then Eq. (40) gives\n$$\n\\mathcal C(\\rho)^2=\\frac{\\lVert Q\\rVert_{\\mathrm{HS}}^2+\\lVert P\\rVert_{\\mathrm{HS}}^2}\n{2\\operatorname{Tr}(\\rho^2)}.\n$$\nLean expresses the trace-one condition and the Hilbert–Schmidt norms through a complete orthonormal basis, using $\\operatorname{Tr}(\\rho^2)=\\lVert\\rho\\rVert_{\\mathrm{HS}}^2$. There is no common bound on photon number or energy.",
+      "id": "purity-and-squared-ratio",
+      "lean_fragment": "    ArnhemQCS.IsHilbertSchmidt b ρ ∧ ArnhemQCS.IsHilbertSchmidt b Q ∧\n    ArnhemQCS.IsHilbertSchmidt b P ∧ 0 < ArnhemQCS.hilbertSchmidtSq b ρ ∧\n    c = (ArnhemQCS.hilbertSchmidtSq b Q + ArnhemQCS.hilbertSchmidtSq b P) /\n      (2 * ArnhemQCS.hilbertSchmidtSq b ρ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equation (130) writes the optimum as a minimum. The target uses the infimum interpretation of the divergence in Eq. (131), so attainment is a separate issue.",
+      "id": "minimum-and-scope",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ E : ℝ, 0 < E → ∃ N₀ : ℝ, 1 ≤ N₀ ∧\n    ∀ N : ℝ, N₀ ≤ N →\n      (ArnhemQCS.squaredValues N).Nonempty ∧\n      ∀ c ∈ ArnhemQCS.squaredValues N, E ≤ c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f341301a439da42b684206207d8b58102751a7cf",
+  "reading": {
+    "en": {
+      "contribution": "This target encodes Eq. (131) as eventual uniform lower bounds for nonempty exact-mass sets of squared scales. Attainment in Eq. (130) is a separate question.",
+      "credit": "Matthieu Arnhem, Valerio Crescimanna, Giuseppe Patera, and Stephan De Bièvre propose the conjecture in arXiv:2610.10073v1, § XI, p. 23. TrureTuring’s later fixed theorem gives zero infimum and excludes zero in its weak-ratio formulation.",
+      "motivation": "The paper asks whether Wigner negativity alone can force arbitrarily large lower bounds on quadrature coherence over all single-mode states.",
+      "statement": "For a finite real $N\\ge 1$, let $S_N$ be the set of squared quadrature coherence scales $\\mathcal C(\\rho)^2$ of one-mode density operators with Wigner negativity exactly $\\mathcal N(\\rho)=N$. The range includes pure and mixed states with finite Wigner negativity and finite quadrature coherence scale.\n\nDoes the sharp lower bound on $\\mathcal C(\\rho)$ tend to $+\\infty$ as $N\\to+\\infty$? In the Lean target, for every real $E>0$ there must be a real $N_0\\ge1$ such that every real $N\\ge N_0$ satisfies\n$$\nS_N\\ne\\varnothing\\qquad\\text{and}\\qquad E\\le c\\quad\\text{for all }c\\in S_N.\n$$\nEquation (130) writes the optimum as a minimum. The target uses the infimum interpretation of the divergence in Eq. (131), so attainment is a separate issue.",
+      "title": "Arnhem et al.’s conjecture on quadrature coherence at fixed Wigner negativity"
+    },
+    "zh": {
+      "contribution": "冻结目标以非空的精确负性水平集和平方相干尺度的最终统一下界表述式 (131) 的发散。式 (130) 中最优值能否达到是另一个问题。",
+      "credit": "Matthieu Arnhem、Valerio Crescimanna、Giuseppe Patera 和 Stephan De Bièvre 在 arXiv:2610.10073v1 第 XI 节第 23 页提出该猜想。TrureTuring 随后的固定声明在其弱对易比值定义下给出零下确界，并排除零属于取值集合。",
+      "motivation": "论文询问仅凭维格纳负性变大，是否能对所有单模密度算符的正交分量相干尺度给出任意大的统一下界。",
+      "statement": "对每个有限实数 $N\\ge 1$，令 $S_N$ 为维格纳负性恰为 $\\mathcal N(\\rho)=N$ 的单模密度算符所取的正交分量相干尺度平方 $\\mathcal C(\\rho)^2$ 的集合。范围包括维格纳负性与相干尺度均有限的纯态和混态。\n\n当 $N\\to+\\infty$ 时，$\\mathcal C(\\rho)$ 的最优下界是否趋于 $+\\infty$？Lean 目标要求对每个实数 $E>0$，存在实数 $N_0\\ge1$，使得每个实数 $N\\ge N_0$ 都满足\n$$\nS_N\\ne\\varnothing\\qquad\\text{且对所有 }c\\in S_N\\text{ 有 }E\\le c.\n$$\n原文式 (130) 将最优值写为最小值。目标以之为下确界来表述式 (131) 的发散，因此最优值能否达到是另一个问题。",
+      "title": "Arnhem 等人的固定维格纳负性下正交分量相干尺度猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-051446-F587-arnhem-wigner-negativity-qcs-divergence",
+  "review_scope": {
+    "boundary_cases": "The Wigner absolute mass starts at one and the eventual mass cutoff is at least one. The squared threshold and the purity denominator are positive.",
+    "correspondence": {
+      "conclusion": "Each positive squared threshold eventually gives a uniform lower bound at every larger exact mass, with a nonempty value set at each such level.",
+      "correspondence": "Nonnegative QCS permits comparing squared thresholds. A uniform lower bound of a nonempty bounded-below set is a lower bound of its infimum.",
+      "definitions": "Use the real phase-plane density from Eqs. (4)–(6), absolute mass from Eq. (33), and weak-commutator squared QCS from Eq. (40).",
+      "hypotheses": "Single-mode positive trace-class operators have trace one, integrable Wigner densities, and finite weak quadrature scale. Both pure and mixed states are within scope.",
+      "reviewer": "site-review-LafPuLZFMCsRiu44m0VHU9s6UfHrjUjlf-8fhP4dIvc",
+      "scope": "The target expresses Eq. (131) under the infimum interpretation. Attainment, Eq. (132), and restricted state families have separate coordinates.",
+      "source_statement": "ArXiv:2610.10073v1, § XI, p. 23, defines the optimum at exact Wigner negativity in Eq. (130) and conjectures divergence to positive infinity in Eq. (131)."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines each operator predicate locally. A topic proof citing TrureTuring needs a transfer lemma connecting the independently defined value sets.",
+    "domains": "The position and momentum graphs use their full L² product domains with momentum multiplier 2πξ. Kernel action and phase-space equality hold Lebesgue almost everywhere.",
+    "nonvacuity": "The conclusion explicitly requires nonemptiness at every eventual mass level. Each value has actual operator, kernel, Wigner density and weak commutator witnesses.",
+    "preparer": "site-publication-f341301a439da42b684206207d8b58102751a7cf",
+    "reviewer": "site-review-LafPuLZFMCsRiu44m0VHU9s6UfHrjUjlf-8fhP4dIvc",
+    "source_sha256": "14f8f7ce46f5fff5e19fa5b51ceeb7b947722946a236d2696e19f1a61a02181b",
+    "target_digest": "1dfdb9fa21503af4cd16705d128593c1a1d8f8b4a81f40a3159e98bb5ceb8a41"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthieu Arnhem",
+      "Valerio Crescimanna",
+      "Giuseppe Patera",
+      "Stephan De Bièvre"
+    ],
+    "locator": "arXiv:2610.10073v1. § XI, “Conclusion and outlook,” printed and PDF p. 23. Equation (130) fixes the exact negativity level and Eq. (131) asks for divergence as that level tends to infinity.",
+    "path": "README.md",
+    "prior_credit": "Arnhem, Crescimanna, Patera, and De Bièvre pose the unrestricted divergence conjecture in Eq. (131). TrureTuring proves in D5.S3.Quantum.Analysis.Wigner.squaredQuadratureValues_infimum at 60e05b8f00446405fcf3d4251896a4c004852ef7 that the infimum of the squared weak commutator ratio is zero and unattained at every finite real mass N ≥ 1. This result refutes divergence and shows that the literal minimum in Eq. (130) is unattained.",
+    "revision": "f341301a439da42b684206207d8b58102751a7cf",
+    "sha256": "14f8f7ce46f5fff5e19fa5b51ceeb7b947722946a236d2696e19f1a61a02181b"
+  },
+  "source_digest": "14f8f7ce46f5fff5e19fa5b51ceeb7b947722946a236d2696e19f1a61a02181b",
+  "sources": {
+    "README.md": {
+      "sha256": "14f8f7ce46f5fff5e19fa5b51ceeb7b947722946a236d2696e19f1a61a02181b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\nopen scoped FourierTransform InnerProductSpace\n\nabbrev ArnhemQCS.H := Lp ℂ 2 (volume : Measure ℝ)\nabbrev ArnhemQCS.Op := ArnhemQCS.H →L[ℂ] ArnhemQCS.H\nnoncomputable def ArnhemQCS.planeMeasure : Measure (ℝ × ℝ) :=\n  (volume : Measure ℝ).prod volume\n\n/-- The position kernel acts on each input as an equality in Lebesgue (L^2). -/\ndef ArnhemQCS.HasKernel (ρ : ArnhemQCS.Op) (K : ℝ × ℝ → ℂ) : Prop :=\n  ∀ f : ArnhemQCS.H, (fun x : ℝ => (ρ f) x) =ᵐ[volume]\n    fun x : ℝ => ∫ y : ℝ, K (x, y) * f y\n\n/-- The Wigner density in real phase space is half of the paper's Wigner function. -/\nnoncomputable def ArnhemQCS.wigner (K : ℝ × ℝ → ℂ) (z : ℝ × ℝ) : ℂ :=\n  (1 / (2 * (Real.pi : ℂ))) *\n    ∫ u : ℝ, Complex.exp (Complex.I * (z.2 : ℂ) * (u : ℂ)) *\n      K (z.1 - u / 2, z.1 + u / 2)\n\n/-- The graph of position multiplication on its full domain. -/\ndef ArnhemQCS.IsPosition (f qf : ArnhemQCS.H) : Prop :=\n  (fun x : ℝ => qf x) =ᵐ[volume] fun x : ℝ => (x : ℂ) * f x\n\n/-- The graph of momentum in the unitary Fourier representation. -/\ndef ArnhemQCS.IsMomentum (f pf : ArnhemQCS.H) : Prop :=\n  (fun ξ : ℝ => (𝓕 pf : ArnhemQCS.H) ξ) =ᵐ[volume]\n    fun ξ : ℝ => (2 * (Real.pi : ℂ) * (ξ : ℂ)) * (𝓕 f : ArnhemQCS.H) ξ\n\ndef ArnhemQCS.IsWeakCommutator (ρ A : ArnhemQCS.Op)\n    (graph : ArnhemQCS.H → ArnhemQCS.H → Prop) : Prop :=\n  ∀ f g af ag : ArnhemQCS.H, graph f af → graph g ag →\n    ⟪f, A g⟫_ℂ = ⟪af, ρ g⟫_ℂ - ⟪f, ρ ag⟫_ℂ\n\n/-- Positivity and trace one via a complete orthonormal basis. -/\ndef ArnhemQCS.IsDensity (b : HilbertBasis ℕ ℂ ArnhemQCS.H) (ρ : ArnhemQCS.Op) : Prop :=\n  (∀ f g : ArnhemQCS.H, ⟪f, ρ g⟫_ℂ = ⟪ρ f, g⟫_ℂ) ∧\n  (∀ f : ArnhemQCS.H, 0 ≤ (⟪f, ρ f⟫_ℂ).re) ∧\n  Summable (fun n : ℕ => (⟪b n, ρ (b n)⟫_ℂ).re) ∧\n  (∑' n : ℕ, (⟪b n, ρ (b n)⟫_ℂ).re) = 1\n\ndef ArnhemQCS.IsHilbertSchmidt (b : HilbertBasis ℕ ℂ ArnhemQCS.H)\n    (A : ArnhemQCS.Op) : Prop :=\n  Summable (fun n : ℕ => ‖A (b n)‖ ^ 2)\n\nnoncomputable def ArnhemQCS.hilbertSchmidtSq (b : HilbertBasis ℕ ℂ ArnhemQCS.H)\n    (A : ArnhemQCS.Op) : ℝ :=\n  ∑' n : ℕ, ‖A (b n)‖ ^ 2\n\n/-- Squared quadrature coherence scales at exactly the given absolute Wigner mass. -/\nnoncomputable def ArnhemQCS.squaredValues (N : ℝ) : Set ℝ :=\n  {c | ∃ (b : HilbertBasis ℕ ℂ ArnhemQCS.H) (ρ Q P : ArnhemQCS.Op)\n      (K : ℝ × ℝ → ℂ) (w : ℝ × ℝ → ℝ),\n    MemLp K 2 ArnhemQCS.planeMeasure ∧ ArnhemQCS.HasKernel ρ K ∧\n    ArnhemQCS.IsDensity b ρ ∧ Integrable w ArnhemQCS.planeMeasure ∧\n    ((fun z : ℝ × ℝ => (w z : ℂ)) =ᵐ[ArnhemQCS.planeMeasure] ArnhemQCS.wigner K) ∧\n    (∫ z, ‖w z‖ ∂ArnhemQCS.planeMeasure) = N ∧\n    ArnhemQCS.IsWeakCommutator ρ Q ArnhemQCS.IsPosition ∧\n    ArnhemQCS.IsWeakCommutator ρ P ArnhemQCS.IsMomentum ∧\n    ArnhemQCS.IsHilbertSchmidt b ρ ∧ ArnhemQCS.IsHilbertSchmidt b Q ∧\n    ArnhemQCS.IsHilbertSchmidt b P ∧ 0 < ArnhemQCS.hilbertSchmidtSq b ρ ∧\n    c = (ArnhemQCS.hilbertSchmidtSq b Q + ArnhemQCS.hilbertSchmidtSq b P) /\n      (2 * ArnhemQCS.hilbertSchmidtSq b ρ)}\n\n/-- Equation (131) as a uniform lower bound at every sufficiently large exact mass. -/\ndef wishpool_target_prop : Prop :=\n  ∀ E : ℝ, 0 < E → ∃ N₀ : ℝ, 1 ≤ N₀ ∧\n    ∀ N : ℝ, N₀ ≤ N →\n      (ArnhemQCS.squaredValues N).Nonempty ∧\n      ∀ c ∈ ArnhemQCS.squaredValues N, E ≤ c\n",
+    "state": "preparing",
+    "target_digest": "1dfdb9fa21503af4cd16705d128593c1a1d8f8b4a81f40a3159e98bb5ceb8a41"
+  },
+  "target_id": "proposition"
+}
