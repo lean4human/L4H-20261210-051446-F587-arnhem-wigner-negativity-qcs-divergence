@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The nonnegative Wigner baseline is one. The divergence statement quantifies over real levels in a tail starting at or above one.",
+      "clause": "exact-mass-state-range",
+      "conclusion": "The mass equality selects exactly the prescribed level, as required by the constraint of equation one hundred thirty.",
+      "definitions": "Membership uses the absolute integral of the normalized real Wigner density and the squared scale defined by two weak commutator norms.",
+      "dependencies": "The measure is Lebesgue measure on the real plane. Membership also requires the density, kernel, Wigner, and commutator predicates defined above it.",
+      "hypotheses": "The density may be pure or mixed and must have integrable Wigner density and finite Hilbert–Schmidt commutator norms.",
+      "nonvacuity": "Membership requires a concrete operator with its kernel and commutators. The eventual claim explicitly requires a member at each level.",
+      "quantifiers": "For each real mass the set collects real squared scales, with a density operator and its analytic witnesses existentially quantified per member.",
+      "scope_and_credit": "The authors ask about any one-mode state of the fixed negativity. The target allows both pure and mixed states with finite scale and mass.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one excludes the zero operator. Rank-one projections and mixed states are both allowed under the analytic conditions of the target.",
+      "clause": "density-and-trace-one",
+      "conclusion": "For a positive bounded operator, the summable diagonal with total one expresses the positive trace-class condition and trace one.",
+      "definitions": "The Hilbert space uses Lebesgue measure and the operator type consists of bounded complex linear maps on that space.",
+      "dependencies": "Section Two uses one mode and normalizes the state to unit trace. The basis criterion uses the standard trace characterization for positive operators.",
+      "hypotheses": "The density test is imposed in squaredValues. It requires self-adjointness, nonnegative quadratic forms, and summable real diagonal entries of total one in the basis.",
+      "nonvacuity": "The orthonormal basis is complete, so the diagonal condition measures the state on the whole Hilbert space.",
+      "quantifiers": "The state acts on the complex square-integrable functions on the real line. The density test ranges over all vectors and a complete countable orthonormal basis.",
+      "scope_and_credit": "The authors use density operators in the one-mode setting. The formal presentation by matrix elements and a basis supplies the operator semantics.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Null changes of the position kernel or its Wigner representative are treated through Lebesgue almost-everywhere equality.",
+      "clause": "position-kernel-and-wigner",
+      "conclusion": "The Jacobian from complex phase-space coordinates divides the paper Wigner function by two, giving the displayed real-plane density.",
+      "definitions": "The kernel uses position arguments shifted by minus and plus half the real integration variable. The phase has positive sign and prefactor one over two pi.",
+      "dependencies": "Section Two equations four through six fix the displacement convention, Jacobian, and position kernel. Section Four uses this normalization in its negativity formula.",
+      "hypotheses": "Membership requires a square-integrable position kernel and an integrable real representative of the Wigner transform.",
+      "nonvacuity": "The same density operator and its kernel determine the Wigner representative used in the integral. An unrelated profile cannot witness membership.",
+      "quantifiers": "For each input function the represented operator agrees with kernel integration almost everywhere in position. The Wigner density is represented almost everywhere in phase space.",
+      "scope_and_credit": "The normalization comes from the paper. The product measure and almost-everywhere formulation encode its position representation in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonnegative Wigner functions have mass one by trace normalization. Equation thirty-five relates larger mass to negative volume.",
+      "clause": "absolute-wigner-mass",
+      "conclusion": "The exact mass equality implements equation thirty-three with its factor of one half absorbed into the real-plane density.",
+      "definitions": "The norm in the mass equality is the absolute value of the real representative of the normalized Wigner density.",
+      "dependencies": "Paper equations four through six provide the normalization and equations thirty-three through thirty-five provide the absolute mass.",
+      "hypotheses": "The real representative is integrable and agrees almost everywhere, after complex coercion, with the kernel transform.",
+      "nonvacuity": "Normalizing the signed integral to one fixes the physical baseline, and integrating the modulus measures the contribution of both signs.",
+      "quantifiers": "For each admissible state the mass is obtained by integrating the absolute value over two real phase-space coordinates.",
+      "scope_and_credit": "The paper calls this absolute mass Wigner negativity. The original conjecture uses the exact mass in that convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak form remains meaningful for unbounded quadratures by using domain vectors. Its bounded extension is unique by density of each full domain.",
+      "clause": "weak-position-and-momentum",
+      "conclusion": "The first pairing places the graph output in the first argument. The second pairing subtracts the state applied to the graph output of the second vector.",
+      "definitions": "The position graph multiplies by the position variable. The momentum graph multiplies the unitary Fourier transform by two pi times frequency.",
+      "dependencies": "Section Two defines the position and momentum quadratures. Their weak forms give the commutators used in equation forty without requiring a common energy bound.",
+      "hypotheses": "Each graph equality takes place almost everywhere and the graph output must be square-integrable. The commutator extension is bounded and Hilbert–Schmidt.",
+      "nonvacuity": "The domain tests include the dense Schwartz subspace. The universal form equality therefore determines the extension on the whole Hilbert space.",
+      "quantifiers": "Each commutator form is tested on both vectors independently over the full operator domain with their graph outputs.",
+      "scope_and_credit": "The weak full-domain presentation interprets the authors’ commutator products and preserves the single-mode convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is strictly positive and the numerator is nonnegative. Squaring thus preserves the divergence of the best lower bounds.",
+      "clause": "squared-scale-and-purity",
+      "conclusion": "The sum of the two squared commutator norms is divided by twice the purity, as in the two adjoint-product traces of equation forty.",
+      "definitions": "The defining basis sums give the two squared Hilbert–Schmidt commutator norms and the squared Hilbert–Schmidt norm of the state as purity.",
+      "dependencies": "The trace of an adjoint product equals the squared Hilbert–Schmidt norm. The state is self-adjoint, so its adjoint product is its square.",
+      "hypotheses": "All three square sums are summable and the state purity is strictly positive. Positivity and trace one justify this purity condition.",
+      "nonvacuity": "Trace one makes the state nonzero, which makes its squared Hilbert–Schmidt norm positive. The commutator sums give finite real values.",
+      "quantifiers": "The formula determines one real squared scale for every admissible collection of operator witnesses at the prescribed level.",
+      "scope_and_credit": "Equation forty supplies the scale and purity. The Lean basis sums express these quantities for the operator witnesses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The starting level itself is included. Nonnegative scales allow the use of squared thresholds and permit weak bounds in the divergence test.",
+      "clause": "eventual-uniform-lower-bound",
+      "conclusion": "Each such level has a member and every squared scale there is at least the given threshold. This is the affirmative direction of the conjecture.",
+      "definitions": "The divergence is expressed as eventual lower bounds on the nonempty sets of squared scales at exact Wigner mass.",
+      "dependencies": "Equations one hundred thirty and one hundred thirty-one supply the fixed-mass optimization and its asymptotic direction.",
+      "hypotheses": "The threshold is positive, the starting level is at least one, and each tested mass is at least that starting level.",
+      "nonvacuity": "The nonempty conjunct prevents a level with no admissible states from satisfying the lower-bound condition vacuously.",
+      "quantifiers": "For every positive real threshold there exists a real starting level at least one. Every real mass beyond or equal to it and every member are then quantified universally.",
+      "scope_and_credit": "The four paper authors pose the divergence conjecture in Section Eleven. The fixed Trureturing theorem supplies contrary small values in its formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Attainment and the stronger linear asymptotic in equation one hundred thirty-two have their own source coordinates.",
+      "clause": "infimum-interpretation",
+      "conclusion": "The positive target is the divergence in equation one hundred thirty-one under the infimum interpretation of equation one hundred thirty.",
+      "definitions": "The sharp lower bound of each nonempty value set is its infimum. A value set bounded from below has a minimum only if the infimum belongs to it.",
+      "dependencies": "The preceding exact-mass and purity clauses give nonnegative real ranges. The paper distinguishes the divergence claim and its finer asymptotic expectation.",
+      "hypotheses": "Eligible scales are finite and nonnegative. Nonemptiness is required at every level in the quantified tail.",
+      "nonvacuity": "Using inhabited value sets makes the divergence test meaningful even where the sharp lower bound is unattained.",
+      "quantifiers": "The target asks that all eligible scales eventually exceed any given bound and quantifies no minimizing state.",
+      "scope_and_credit": "The paper authors formulate the conjecture. Trureturing’s later declaration gives zero infimum and excludes zero from its own exact-mass range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d0601674b7514d4bd5ce32ff238793ab1bfb6d5b751389db2d5cac9513b67c65",
+  "repository": "lean4human/L4H-20261210-051446-F587-arnhem-wigner-negativity-qcs-divergence",
+  "reviewer_operation": "site-review-gxDI2hxT3TPDkkIzGAxgcL23eBSFq2-j9PRXhBCftCw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete fixed-level and divergence passage on page twenty-three was checked against the frozen manuscript and Lean. The paper’s preceding definitions fix the one-mode trace normalization, Wigner mass and its baseline, and the squared coherence scale. The clauses cover the state, kernel, absolute mass, both weak commutators, purity, and eventual lower bound with nonempty exact-level ranges. The literal minimum and the adjacent finer expectation are identified at the paper locations where they occur.",
+  "source_digest": "1e304402672163c6298c2ff9a338f0f820cdbbff473a980a78a375cf4d4a4cfb",
+  "target_id": "proposition"
+}

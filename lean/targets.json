@@ -24,6 +24,30 @@
           "value": "该猜想询问仅凭维格纳负性增大，能否对所有单模态的正交分量相干尺度给出任意大的统一下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Mass one is the nonnegative Wigner baseline. The tail includes its starting level. The pure-state restriction and energy-bounded variants have separate conditions.",
+        "correspondence": {
+          "conclusion": "Every positive squared threshold must eventually bound all admissible values from below at each real mass in the tail, with a member at every such level.",
+          "correspondence": "The Lean predicates express unit trace by a complete orthonormal basis, the Wigner kernel by a normalized integral, and the commutators by their full-domain weak forms.",
+          "definitions": "Section Two fixes one mode and the normalized Wigner transform. Section Four defines negativity as its absolute mass. Section Five defines the squared scale as the commutator trace ratio.",
+          "hypotheses": "Use positive trace-one states with integrable Wigner density and finite quadrature coherence scale, without a common photon-number or energy bound.",
+          "reviewer": "site-review-gxDI2hxT3TPDkkIzGAxgcL23eBSFq2-j9PRXhBCftCw",
+          "scope": "The target captures the infimum interpretation of the unrestricted divergence conjecture. Attainment, the proposed linear asymptotic, and the family-specific proposals are outside that proposition.",
+          "source_statement": "Section Eleven on page twenty-three asks whether the best quadrature coherence scale among all states of a fixed exact Wigner negativity diverges at large negativity."
+        },
+        "dependencies": "The frozen target uses Mathlib for the measure, Hilbert space, and Fourier constructions. The later Trureturing result is independent prior credit and uses its own value-set definition.",
+        "domains": "The state space is complex square-integrable functions on the real line, the Wigner mass is integrated over the real plane, and each weak commutator uses the full domain of its quadrature.",
+        "evidence": {
+          "audit_sha256": "1e06f6b7178a1fca9258e1ec578caf863c8096fb10092a51d18974409af0230a",
+          "owner_pull_request": 2,
+          "proposal_sha256": "d0601674b7514d4bd5ce32ff238793ab1bfb6d5b751389db2d5cac9513b67c65"
+        },
+        "nonvacuity": "The state has trace one and positive purity. The target requires a nonempty value set at every level in the tail, so its universal bound cannot hold by emptiness.",
+        "preparer": "site-publication-8f694973997214ebe2bda67966bfa8e95b1a5dbe",
+        "reviewer": "site-review-gxDI2hxT3TPDkkIzGAxgcL23eBSFq2-j9PRXhBCftCw",
+        "source_sha256": "1e304402672163c6298c2ff9a338f0f820cdbbff473a980a78a375cf4d4a4cfb",
+        "target_digest": "e9fd5648ec09338715f3fee2c4d2125762e85e3df3173bfb5270071726cc84b1"
+      },
       "source": {
         "authors": [
           "Matthieu Arnhem",
@@ -37,7 +61,7 @@
         "revision": "8f694973997214ebe2bda67966bfa8e95b1a5dbe",
         "sha256": "1e304402672163c6298c2ff9a338f0f820cdbbff473a980a78a375cf4d4a4cfb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e9fd5648ec09338715f3fee2c4d2125762e85e3df3173bfb5270071726cc84b1"
     }
   }
