@@ -34,11 +34,11 @@
         "locator": "arXiv:2610.10073v1. § XI, “Conclusion and outlook,” printed and PDF p. 23. Equation (130) fixes the exact negativity level and Eq. (131) asks for divergence as that level tends to infinity.",
         "path": "README.md",
         "prior_credit": "Arnhem, Crescimanna, Patera, and De Bièvre pose the unrestricted divergence conjecture in Eq. (131). TrureTuring proves in D5.S3.Quantum.Analysis.Wigner.squaredQuadratureValues_infimum at 60e05b8f00446405fcf3d4251896a4c004852ef7 that the infimum of the squared weak commutator ratio is zero and unattained at every finite real mass N ≥ 1. This result refutes divergence and shows that the literal minimum in Eq. (130) is unattained.",
-        "revision": "f341301a439da42b684206207d8b58102751a7cf",
-        "sha256": "14f8f7ce46f5fff5e19fa5b51ceeb7b947722946a236d2696e19f1a61a02181b"
+        "revision": "8f694973997214ebe2bda67966bfa8e95b1a5dbe",
+        "sha256": "1e304402672163c6298c2ff9a338f0f820cdbbff473a980a78a375cf4d4a4cfb"
       },
       "state": "preparing",
-      "target_digest": "1dfdb9fa21503af4cd16705d128593c1a1d8f8b4a81f40a3159e98bb5ceb8a41"
+      "target_digest": "e9fd5648ec09338715f3fee2c4d2125762e85e3df3173bfb5270071726cc84b1"
     }
   }
 }
