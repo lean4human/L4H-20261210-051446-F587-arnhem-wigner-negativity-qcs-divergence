@@ -3,7 +3,7 @@ import Mathlib
 open MeasureTheory
 open scoped FourierTransform InnerProductSpace
 
-abbrev ArnhemQCS.H := Lp ℂ 2 (volume : Measure ℝ)
+noncomputable abbrev ArnhemQCS.H := Lp ℂ 2 (volume : Measure ℝ)
 abbrev ArnhemQCS.Op := ArnhemQCS.H →L[ℂ] ArnhemQCS.H
 noncomputable def ArnhemQCS.planeMeasure : Measure (ℝ × ℝ) :=
   (volume : Measure ℝ).prod volume

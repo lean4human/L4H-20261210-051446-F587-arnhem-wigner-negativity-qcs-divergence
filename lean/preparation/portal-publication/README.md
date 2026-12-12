@@ -42,3 +42,23 @@ The portal freezes the statement below and registers the exact [Lean target](../
     {2\operatorname{Tr}(\rho^2)}.
     $$
     Lean expresses the trace-one condition and the Hilbert–Schmidt norms through a complete orthonormal basis, using $\operatorname{Tr}(\rho^2)=\lVert\rho\rVert_{\mathrm{HS}}^2$. There is no common bound on photon number or energy.
+
+## Source attribution
+
+Authors: Matthieu Arnhem, Valerio Crescimanna, Giuseppe Patera, Stephan De Bièvre
+
+Location: arXiv:2610.10073v1. § XI, “Conclusion and outlook,” printed and PDF p. 23. Equation (130) fixes the exact negativity level and Eq. (131) asks for divergence as that level tends to infinity.
+
+Arnhem, Crescimanna, Patera, and De Bièvre pose the unrestricted divergence conjecture in Eq. (131). TrureTuring proves in D5.S3.Quantum.Analysis.Wigner.squaredQuadratureValues_infimum at 60e05b8f00446405fcf3d4251896a4c004852ef7 that the infimum of the squared weak commutator ratio is zero and unattained at every finite real mass N ≥ 1. This result refutes divergence and shows that the literal minimum in Eq. (130) is unattained.
+
+Previous manuscript commit: `f341301a439da42b684206207d8b58102751a7cf`
+
+## 中文题面
+
+对每个有限实数 $N\ge 1$，令 $S_N$ 为维格纳负性恰为 $\mathcal N(\rho)=N$ 的单模密度算符所取的正交分量相干尺度平方 $\mathcal C(\rho)^2$ 的集合。范围包括维格纳负性与相干尺度均有限的纯态和混态。
+
+当 $N\to+\infty$ 时，$\mathcal C(\rho)$ 的最优下界是否趋于 $+\infty$？Lean 目标要求对每个实数 $E>0$，存在实数 $N_0\ge1$，使得每个实数 $N\ge N_0$ 都满足
+$$
+S_N\ne\varnothing\qquad\text{且对所有 }c\in S_N\text{ 有 }E\le c.
+$$
+原文式 (130) 将最优值写为最小值。目标以之为下确界来表述式 (131) 的发散，因此最优值能否达到是另一个问题。
